@@ -41,3 +41,9 @@ The site is hosted on **Namecheap shared hosting** (cPanel), so it can run PHP.
 ## Run locally
 
 No build step: `python3 -m http.server` from the repo root, then open http://localhost:8000/.
+
+## SEO
+
+- Every page has its own title, description, share image (`images/og.jpg`) and canonical address; project and service pages set theirs from `content.js`.
+- `tools/build-seo.js` runs on each deploy: it rebuilds `sitemap.xml` and a plain-HTML summary inside each page's `<noscript id="seo">`, so new projects and services are picked up automatically.
+- `robots.txt` points search engines at the sitemap and keeps `api/` out of results.

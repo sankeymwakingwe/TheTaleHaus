@@ -5,6 +5,21 @@
   const main = document.querySelector("main");
 
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+  // Give a page built from ?p= / ?s= its own title, description, address and
+  // share image, so search engines and link previews treat it as its own page.
+  const SITE = "https://thetale.haus/";
+  const setMeta = ({ title, description, path, image }) => {
+    const set = (sel, attr, val) => { const el = document.querySelector(sel); if (el && val) el.setAttribute(attr, val); };
+    if (title) document.title = title;
+    set('meta[name="description"]', "content", description);
+    set('meta[property="og:description"]', "content", description);
+    set('meta[property="og:title"]', "content", title);
+    set('link[rel="canonical"]', "href", path && SITE + path);
+    set('meta[property="og:url"]', "content", path && SITE + path);
+    set('meta[property="og:image"]', "content", image && SITE + image);
+  };
+  const plain = (t) => String(t || "").replace(/\*/g, "").replace(/\[\[|\]\]/g, "");
   // *text* → <em>text</em>
   // *word* → italic, [[words]] → highlighted.
   const rich = (s) => esc(s).replace(/\*(.+?)\*/g, "<em>$1</em>").replace(/\[\[(.+?)\]\]/g, "<mark>$1</mark>");
@@ -153,7 +168,7 @@
       <section class="hero" id="hello" data-label="Hello">
         ${media(H.hero.video || H.hero.image, "Hero image or showreel", "hero-media", H.hero.video ? H.hero.image : "")}
         <div class="hero-copy">
-          <h1>${H.hero.lines.map(esc).join("<br>")}</h1>
+          <h1><span class="sr-only">${esc(H.name)}: </span>${H.hero.lines.map(esc).join("<br>")}</h1>
           <p class="ready"><a class="btn-solid" href="#contact" data-connect>Let’s Connect</a></p>
         </div>
       </section>
@@ -276,7 +291,12 @@
   function project() {
     const slug = new URLSearchParams(location.search).get("p");
     const p = PROJECTS.find((x) => x.slug === slug) || PROJECTS[0];
-    document.title = `${p.title} — The Tale Haus`;
+    setMeta({
+      title: `${p.title} — ${p.tag} | The Tale Haus`,
+      description: `${p.title}: ${p.tag.toLowerCase()} by The Tale Haus${p.year ? `, ${p.year}` : ""}. Photography and film from a creative production company in Tanzania.`,
+      path: `project.html?p=${encodeURIComponent(p.slug)}`,
+      image: p.cover,
+    });
 
     let film;
     if (!p.film) film = ""; // no film for this project: leave the Film block out
@@ -326,6 +346,15 @@
   function services() {
     const slug = new URLSearchParams(location.search).get("s");
     const i = H.services.findIndex((sv) => sv.slug === slug);
+    if (i >= 0) {
+      const sv = H.services[i];
+      setMeta({
+        title: `${sv.title} in Tanzania | The Tale Haus`,
+        description: plain(sv.text).slice(0, 155),
+        path: `services.html?s=${encodeURIComponent(sv.slug)}`,
+        image: sv.thumb || sv.image,
+      });
+    }
     return `
       ${topbar}
       ${nav}
