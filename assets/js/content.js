@@ -155,13 +155,28 @@ window.HAUS = {
       year: "2026",
       cover: "images/projects/becoming-zanzibar/cover.jpg",   // tile on the Project Index
       hero: "images/projects/becoming-zanzibar/hero.jpg",     // banner on the project page
-      film: "",
+      film: "https://www.youtube-nocookie.com/embed/5D5vN2UwATg?rel=0",   // full episode: Sebastian Dietzold
+      videos: [
+        { title: "Full episode · Sebastian Dietzold", url: "https://youtu.be/5D5vN2UwATg" },
+        { title: "Full episode · Dr Augustine", url: "https://youtu.be/gH1PMqlq-Z4" },
+        { title: "Zanzibar needs more than hotels · Ella Naiman", url: "https://youtube.com/shorts/y1KWNbNkdQE" },
+        { title: "A message to the President of Zanzibar", url: "https://youtube.com/shorts/fNomEHeWyRk" },
+        { title: "What Zanzibar could become in a few years", url: "https://youtube.com/shorts/p8tvRXwNqzw" },
+        { title: "What investors are getting wrong about Zanzibar", url: "https://youtube.com/shorts/sgBhdeD2z6s" },
+        { title: "Before you buy in Zanzibar", url: "https://youtube.com/shorts/zS_SwM_50MA" },
+        { title: "Why I appreciate Tanzania more · Ali Thabit Katunda", url: "https://youtube.com/shorts/LYZzEQYbYxk" },
+        { title: "Zanzibar is changing fast", url: "https://youtube.com/shorts/IeD0a1S2yVI" },
+        { title: "What identifies Zanzibar?", url: "https://youtube.com/shorts/oo7RFRVBmes" },
+      ],
       about: [
         "Becoming Zanzibar is a video podcast of long, honest conversations with the people shaping Zanzibar, on life, real estate investment and the opportunities the islands offer.",
         "We produce the show end to end: multi-camera filming, sound, the edit, guest portraits, thumbnails and the short clips for social media.",
       ],
-      guests: ["Ella Naiman", "Dr Augustine", "Sebastian", "Ali Thabit Katunda"],
-      links: [{ label: "Follow on Instagram", url: "https://www.instagram.com/becomingzanzibar/" }],
+      guests: ["Sebastian Dietzold", "Dr Augustine", "Ella Naiman", "Ali Thabit Katunda"],
+      links: [
+        { label: "Watch on YouTube", url: "https://www.youtube.com/channel/UCXpurtvVsk9BerQELplzfpQ" },
+        { label: "Follow on Instagram", url: "https://www.instagram.com/becomingzanzibar/" },
+      ],
       shots: [],
     },
     {

@@ -303,7 +303,7 @@
     else if (/\.(mp4|webm|mov)$/i.test(p.film)) film = `<div class="media film"><video src="${esc(p.film)}" controls playsinline preload="metadata"></video></div>`;
     else film = `<div class="media film"><iframe src="${esc(p.film)}" title="${esc(p.title)} film" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`;
     const shots = p.shots.filter((s) => s.image);
-    const hasMoments = Boolean(film || shots.length);
+    const hasMoments = Boolean(film || shots.length || (p.videos && p.videos.length));
 
     return `
       ${topbar}
@@ -338,7 +338,8 @@
       ${hasMoments ? `
       <section class="moments" id="moments">
         <h2 class="serif big">More Moments</h2>
-        ${film ? `<h3 class="serif">Film</h3>${film}` : ""}
+        ${film ? `<h3 class="serif">${p.videos ? "Featured episode" : "Film"}</h3>${film}` : ""}
+        ${p.videos && p.videos.length ? `<h3 class="serif">Episodes &amp; clips</h3>${videoStrip(p.videos)}` : ""}
         ${shots.length ? `<h3 class="serif">Shots</h3>
         <div class="collage">
           ${shots.map((s, i) => media(s.image, `${p.title} — shot ${i + 1}`, `shot ${s.shape}`)).join("")}
