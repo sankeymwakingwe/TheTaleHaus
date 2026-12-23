@@ -150,15 +150,15 @@ window.HAUS = {
     {
       slug: "becoming-zanzibar",
       title: "Becoming Zanzibar",
-      tag: "Podcast · Original series",
-      client: "The Tale Haus Original",
+      tag: "Podcast production",
+      client: "Becoming Zanzibar",
       year: "2026",
       cover: "images/projects/becoming-zanzibar/cover.jpg",   // tile on the Project Index
       hero: "images/projects/becoming-zanzibar/hero.jpg",     // banner on the project page
       film: "",
       about: [
-        "Becoming Zanzibar is our own podcast: long, honest conversations with the people shaping Zanzibar, on life, real estate investment and the opportunities the islands offer.",
-        "Hosted by Daniel Sankey and recorded at our Fumba Town studio, every episode follows a guest's journey from where they come from to where they see Zanzibar going. *Understanding where we come from. Shaping where we go.*",
+        "Becoming Zanzibar is a video podcast of long, honest conversations with the people shaping Zanzibar, on life, real estate investment and the opportunities the islands offer.",
+        "We produce the show end to end: multi-camera filming, sound, the edit, guest portraits, thumbnails and the short clips for social media.",
       ],
       guests: ["Ella Naiman", "Dr Augustine", "Sebastian", "Ali Thabit Katunda"],
       links: [{ label: "Follow on Instagram", url: "https://www.instagram.com/becomingzanzibar/" }],
