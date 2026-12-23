@@ -221,7 +221,7 @@
                 <span class="svc-go" aria-hidden="true">${arrow.up}</span>
               </a></li>`).join("")}
           </ol>
-          <p class="svc-foot">${rich(H.servicesFoot || "").replace(/\*\*(.+?)\*\*/, "<strong>$1</strong>")}</p>
+          <p class="svc-foot">${rich(String(H.servicesFoot || "").replace(/\*\*(.+?)\*\*/, "[b]$1[/b]")).replace("[b]", "<strong>").replace("[/b]", "</strong>")}</p>
         </div>
       </section>
 
