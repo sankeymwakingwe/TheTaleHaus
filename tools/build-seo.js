@@ -25,7 +25,7 @@ fs.writeFileSync(path.join(root, "sitemap.xml"),
 
 const links = (list) => `<ul>${list.map(([href, text]) => `<li><a href="${esc(href)}">${esc(text)}</a></li>`).join("")}</ul>`;
 const block = `<noscript id="seo">
-    <h1>${esc(H.name)} — Integrated Media Solutions in Tanzania</h1>
+    <h1>${esc(H.name)} — Creative Agency &amp; Production Company in Tanzania</h1>
     <p>${esc(plain(H.about.statement))}</p>
     ${H.about.paragraphs.map((p) => `<p>${esc(plain(p))}</p>`).join("")}
     <h2>Services</h2>

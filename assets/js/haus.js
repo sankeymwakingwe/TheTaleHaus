@@ -221,7 +221,7 @@
                 <span class="svc-go" aria-hidden="true">${arrow.up}</span>
               </a></li>`).join("")}
           </ol>
-          <p class="svc-foot">The Tale Haus is a team of creatives in Tanzania, ready to travel any distance to tell your story.</p>
+          <p class="svc-foot">${rich(H.servicesFoot || "").replace(/\*\*(.+?)\*\*/, "<strong>$1</strong>")}</p>
         </div>
       </section>
 
@@ -349,7 +349,7 @@
     if (i >= 0) {
       const sv = H.services[i];
       setMeta({
-        title: `${sv.title} in Tanzania | The Tale Haus`,
+        title: `${sv.seoTitle || `${sv.title} in Tanzania`} | The Tale Haus`,
         description: plain(sv.text).slice(0, 155),
         path: `services.html?s=${encodeURIComponent(sv.slug)}`,
         image: sv.thumb || sv.image,

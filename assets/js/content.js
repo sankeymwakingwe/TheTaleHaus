@@ -200,11 +200,15 @@ window.HAUS = {
    * used on services.html; `thumb` is an optional photo behind the home page
    * tile. Wrap words in *asterisks* to italicise them.
    */
+  // Line under the home page Services list.
+  servicesFoot: "**Idea to delivery, under one roof.** We shape the story (strategy, brand and campaigns) and produce it in-house (film, photography, live streaming and renders) for clients in Dar es Salaam, Zanzibar, Arusha and across Tanzania.",
+
   // Photo behind the home page Services list (shown under a dark wash).
   servicesImage: "images/services/film/01.jpg",
   services: [
     {
       slug: "live-broadcasting",
+      seoTitle: "Live Streaming & Event Broadcasting in Dar es Salaam, Zanzibar & Arusha",   // title in Google results
       label: "High Quality\nLive Streaming",
       blurb: "High-quality live broadcasts that captivate your audience.",
       title: "High Quality Live Broadcasting",
@@ -224,10 +228,11 @@ window.HAUS = {
         { url: "https://www.youtube.com/watch?v=gk5A62wkQ-Q", title: "Dr Ipyana" },
         { url: "https://www.youtube.com/watch?v=hjICQ0kHfSM", title: "TAFES Ardhi" },
       ],
-      text: "At The Tale Haus, we specialise in providing high-quality live broadcasting services that captivate your audience. Our team ensures that your content is engaging and impactful, helping you achieve your marketing goals.",
+      text: "At The Tale Haus, we specialise in providing high-quality live broadcasting services that captivate your audience. Our team ensures that your content is engaging and impactful, helping you achieve your marketing goals. We stream conferences, church services, concerts, weddings and launches in Dar es Salaam, Zanzibar and Arusha, with multi-camera production, graphics and sound handled by one team.",
     },
     {
       slug: "film-photography",
+      seoTitle: "Video Production & Photography in Tanzania",   // title in Google results
       thumb: "images/services/film/thumb.jpg",   // photo on the services page card
       blurb: "Cinematic films and photos that breathe life into your story.",
       title: "Film & Photography",
@@ -245,10 +250,11 @@ window.HAUS = {
           { image: "images/services/photography/02.jpg", ratio: 0.8 },
         ],
       ],
-      text: "We are a community of tale tellers whose cinematic creativity breathes life into your story. From brand films and music videos to portraits, weddings and events, we capture the moments worth keeping. *“You tell us your story, we show it to the world.”*",
+      text: "We are a community of tale tellers whose cinematic creativity breathes life into your story. From brand films and music videos to portraits, weddings and events, we capture the moments worth keeping. *“You tell us your story, we show it to the world.”* As a video production company and photography studio based in Tanzania, we shoot brand films, corporate headshots, hospitality, events and weddings in Dar es Salaam, Zanzibar, Arusha and beyond.",
     },
     {
       slug: "real-estate-visualisation",
+      seoTitle: "3D Architectural Renders & Real Estate Visualisation in Tanzania",   // title in Google results
       blurb: "Photoreal renders that sell developments before they’re built.",
       title: "REV · Real Estate Visualisation",
       image: "images/rev/tower-and-pool.jpg",
@@ -256,10 +262,11 @@ window.HAUS = {
         { image: "images/rev/restaurant.jpg", ratio: 1.779 },
         { image: "images/rev/tower-from-bar.jpg", ratio: 0.75 },
       ],
-      text: "Photoreal 3D renders that let buyers walk through a development before the first stone is laid. From restaurants and pool decks to full tower exteriors, we help developers and architects sell off-plan with confidence.",
+      text: "Photoreal 3D renders that let buyers walk through a development before the first stone is laid. From restaurants and pool decks to full tower exteriors, we help developers and architects sell off-plan with confidence. We create 3D architectural renders and visualisations for developers, architects and hotels in Dar es Salaam, Zanzibar and Arusha.",
     },
     {
       slug: "brand-web-design",
+      seoTitle: "Branding & Web Design Agency in Tanzania",   // title in Google results
       blurb: "Identities and websites that turn concepts into visual tales.",
       title: "Brand & Web Design",
       image: "images/services/graphics/01.jpg",
@@ -267,10 +274,11 @@ window.HAUS = {
       gallery: [
         { image: "images/services/graphics/02.jpg", ratio: 1.5 },
       ],
-      text: "Whether you’re a brand seeking a distinct identity or an individual looking to bring visions to life, we craft stories through design that turn concepts into captivating visual tales. From logos and stationery to fast, easy-to-update websites, your brand looks like itself wherever people meet it.",
+      text: "Whether you’re a brand seeking a distinct identity or an individual looking to bring visions to life, we craft stories through design that turn concepts into captivating visual tales. From logos and stationery to fast, easy-to-update websites, your brand looks like itself wherever people meet it. As a branding and design agency in Tanzania, we create logos, brand identities, stationery and websites for businesses in Dar es Salaam, Zanzibar and Arusha.",
     },
     {
       slug: "content-digital-marketing",
+      seoTitle: "Social Media & Digital Marketing Agency in Tanzania",   // title in Google results
       blurb: "Content made for every platform, planned and tracked to perform.",
       title: "Content & Digital Marketing",
       image: "images/services/content/thumb.jpg",
@@ -284,7 +292,7 @@ window.HAUS = {
           // { image: "images/instagram/01.jpg", url: "https://www.instagram.com/p/XXXXXXXX/" },
         ],
       },
-      text: "We freeze the timeless moments in pixels and let pictures tell your brand’s story, because at The Tale Haus we believe that *“a picture is worth a thousand words.”* Then we plan the campaign, cut the content for each platform and track what works, so your story reaches the people it is meant for.",
+      text: "We freeze the timeless moments in pixels and let pictures tell your brand’s story, because at The Tale Haus we believe that *“a picture is worth a thousand words.”* Then we plan the campaign, cut the content for each platform and track what works, so your story reaches the people it is meant for. As a creative and digital marketing agency in Tanzania, we plan, produce and run social media content and campaigns for brands in Dar es Salaam, Zanzibar and Arusha.",
     },
   ],
 
