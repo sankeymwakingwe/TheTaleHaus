@@ -148,6 +148,23 @@ window.HAUS = {
       shots: [3, 1, 4, 2].map((n) => ({ image: `images/services/photography/0${n}.jpg`, shape: "portrait" })),
     },
     {
+      slug: "becoming-zanzibar",
+      title: "Becoming Zanzibar",
+      tag: "Podcast · Original series",
+      client: "The Tale Haus Original",
+      year: "2026",
+      cover: "images/projects/becoming-zanzibar/cover.jpg",   // tile on the Project Index
+      hero: "images/projects/becoming-zanzibar/hero.jpg",     // banner on the project page
+      film: "",
+      about: [
+        "Becoming Zanzibar is our own podcast: long, honest conversations with the people shaping Zanzibar, on life, real estate investment and the opportunities the islands offer.",
+        "Hosted by Daniel Sankey and recorded at our Fumba Town studio, every episode follows a guest's journey from where they come from to where they see Zanzibar going. *Understanding where we come from. Shaping where we go.*",
+      ],
+      guests: ["Ella Naiman", "Dr Augustine", "Sebastian", "Ali Thabit Katunda"],
+      links: [{ label: "Follow on Instagram", url: "https://www.instagram.com/becomingzanzibar/" }],
+      shots: [],
+    },
+    {
       slug: "k-finance",
       title: "K-Finance",
       tag: "Corporate Headshots",

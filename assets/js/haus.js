@@ -295,20 +295,22 @@
       title: `${p.title} — ${p.tag} | The Tale Haus`,
       description: `${p.title}: ${p.tag.toLowerCase()} by The Tale Haus${p.year ? `, ${p.year}` : ""}. Photography and film from a creative production company in Tanzania.`,
       path: `project.html?p=${encodeURIComponent(p.slug)}`,
-      image: p.cover,
+      image: p.hero || p.cover,
     });
 
     let film;
     if (!p.film) film = ""; // no film for this project: leave the Film block out
     else if (/\.(mp4|webm|mov)$/i.test(p.film)) film = `<div class="media film"><video src="${esc(p.film)}" controls playsinline preload="metadata"></video></div>`;
     else film = `<div class="media film"><iframe src="${esc(p.film)}" title="${esc(p.title)} film" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`;
+    const shots = p.shots.filter((s) => s.image);
+    const hasMoments = Boolean(film || shots.length);
 
     return `
       ${topbar}
       ${nav}
       <p class="backrow"><a class="back" href="projects.html">${arrow.back}<span>Project Index</span></a></p>
       <section class="project-hero">
-        ${media(p.cover, p.title, "hero-media")}
+        ${media(p.hero || p.cover, p.title, "hero-media")}
         <h1 class="sr-only">${esc(p.title)}</h1>
       </section>
       <section class="details">
@@ -319,20 +321,29 @@
             ${p.year ? `<div class="right"><span class="serif">Year</span><strong>${esc(p.year)}</strong></div>` : ""}
           </div>
         </div>
+        ${hasMoments ? `
         <div class="collections">
           <h2 class="serif">Collections</h2>
           <small>Click a collection to jump to its content</small>
           <a class="dash-btn dark" href="#moments">More Moments ${arrow.down}</a>
-        </div>
+        </div>` : ""}
       </section>
+      ${p.about ? `
+      <section class="project-about">
+        <h2 class="serif">About the ${p.tag.toLowerCase().includes("podcast") ? "show" : "project"}</h2>
+        ${p.about.map((t) => `<p>${rich(t)}</p>`).join("")}
+        ${p.guests ? `<h3 class="serif">Guests so far</h3><ul class="guest-list">${p.guests.map((g) => `<li>${esc(g)}</li>`).join("")}</ul>` : ""}
+        ${p.links ? `<p class="project-links">${p.links.map((l) => `<a class="dash-btn dark" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ${arrow.up}</a>`).join(" ")}</p>` : ""}
+      </section>` : ""}
+      ${hasMoments ? `
       <section class="moments" id="moments">
         <h2 class="serif big">More Moments</h2>
         ${film ? `<h3 class="serif">Film</h3>${film}` : ""}
-        <h3 class="serif">Shots</h3>
+        ${shots.length ? `<h3 class="serif">Shots</h3>
         <div class="collage">
-          ${p.shots.filter((s) => s.image).map((s, i) => media(s.image, `${p.title} — shot ${i + 1}`, `shot ${s.shape}`)).join("")}
-        </div>
-      </section>
+          ${shots.map((s, i) => media(s.image, `${p.title} — shot ${i + 1}`, `shot ${s.shape}`)).join("")}
+        </div>` : ""}
+      </section>` : ""}
       ${footer}`;
   }
 
